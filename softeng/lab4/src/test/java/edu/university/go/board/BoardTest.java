@@ -1,4 +1,4 @@
-package src.test.java.Server.board;
+package edu.university.go.board;
 
 import org.junit.jupiter.api.Test;
 

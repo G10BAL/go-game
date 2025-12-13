@@ -1,4 +1,4 @@
-package src.main.java.Server.board;
+package edu.university.go.board;
 
 import java.util.*;
 
