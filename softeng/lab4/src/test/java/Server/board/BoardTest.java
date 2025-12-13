@@ -1,0 +1,126 @@
+package src.test.java.Server.board;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class BoardTest {
+
+    @Test
+    void emptyBoard_hasAllEmptyIntersections() {
+        Board board = new Board(9);
+
+        for (int x = 0; x < 9; x++) {
+            for (int y = 0; y < 9; y++) {
+                assertEquals(Color.EMPTY, board.get(x, y));
+            }
+        }
+    }
+
+    @Test
+    void placeStone_onEmptyIntersection_succeeds() {
+        Board board = new Board(9);
+
+        boolean result = board.placeStone(Color.BLACK, 4, 4);
+
+        assertTrue(result);
+        assertEquals(Color.BLACK, board.get(4, 4));
+    }
+
+    @Test
+    void placeStone_onOccupiedIntersection_fails() {
+        Board board = new Board(9);
+
+        assertTrue(board.placeStone(Color.BLACK, 4, 4));
+        assertFalse(board.placeStone(Color.WHITE, 4, 4));
+        assertEquals(Color.BLACK, board.get(4, 4));
+    }
+
+    @Test
+    void capture_singleStone() {
+        Board board = new Board(5);
+
+        // чорний камінь
+        board.placeStone(Color.BLACK, 2, 2);
+
+        // оточуємо білим
+        board.placeStone(Color.WHITE, 2, 1);
+        board.placeStone(Color.WHITE, 1, 2);
+        board.placeStone(Color.WHITE, 3, 2);
+        board.placeStone(Color.WHITE, 2, 3);
+
+        assertEquals(Color.EMPTY, board.get(2, 2),
+                "Оточений камінь має бути знятий");
+    }
+
+    @Test
+    void capture_chainOfTwoStones() {
+        Board board = new Board(5);
+
+        // чорний ланцюг
+        board.placeStone(Color.BLACK, 2, 2);
+        board.placeStone(Color.BLACK, 2, 3);
+
+        // оточуємо білим
+        board.placeStone(Color.WHITE, 1, 2);
+        board.placeStone(Color.WHITE, 3, 2);
+        board.placeStone(Color.WHITE, 2, 1);
+
+        board.placeStone(Color.WHITE, 1, 3);
+        board.placeStone(Color.WHITE, 3, 3);
+        board.placeStone(Color.WHITE, 2, 4);
+
+        assertEquals(Color.EMPTY, board.get(2, 2));
+        assertEquals(Color.EMPTY, board.get(2, 3));
+    }
+
+    @Test
+    void stoneWithLiberty_isNotCaptured() {
+        Board board = new Board(5);
+
+        board.placeStone(Color.BLACK, 2, 2);
+
+        board.placeStone(Color.WHITE, 1, 2);
+        board.placeStone(Color.WHITE, 3, 2);
+        board.placeStone(Color.WHITE, 2, 1);
+        // liberty at (2,3)
+
+        assertEquals(Color.BLACK, board.get(2, 2));
+    }
+
+    @Test
+    void suicideMove_isRejected() {
+        Board board = new Board(5);
+
+        board.placeStone(Color.WHITE, 2, 1);
+        board.placeStone(Color.WHITE, 1, 2);
+        board.placeStone(Color.WHITE, 3, 2);
+        board.placeStone(Color.WHITE, 2, 3);
+
+        boolean result = board.placeStone(Color.BLACK, 2, 2);
+
+        assertFalse(result, "Самогубний хід має бути заборонений");
+        assertEquals(Color.EMPTY, board.get(2, 2));
+    }
+
+    @Test
+    void suicideThatCaptures_isAllowed() {
+        Board board = new Board(5);
+
+        // білий камінь
+        board.placeStone(Color.WHITE, 2, 2);
+
+        // оточення чорними
+        board.placeStone(Color.BLACK, 2, 1);
+        board.placeStone(Color.BLACK, 1, 2);
+        board.placeStone(Color.BLACK, 3, 2);
+
+        // цей хід виглядає як suicide,
+        // але він захоплює білий камінь
+        boolean result = board.placeStone(Color.BLACK, 2, 3);
+
+        assertTrue(result);
+        assertEquals(Color.EMPTY, board.get(2, 2));
+        assertEquals(Color.BLACK, board.get(2, 3));
+    }
+}
