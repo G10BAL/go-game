@@ -50,7 +50,7 @@ class BoardTest {
         board.placeStone(Color.WHITE, 2, 3);
 
         assertEquals(Color.EMPTY, board.get(2, 2),
-                "Оточений камінь має бути знятий");
+                "Surrounded stone should be captured");
     }
 
     @Test
@@ -99,7 +99,7 @@ class BoardTest {
 
         boolean result = board.placeStone(Color.BLACK, 2, 2);
 
-        assertFalse(result, "Самогубний хід має бути заборонений");
+        assertFalse(result, "Suicide move should be rejected");
         assertEquals(Color.EMPTY, board.get(2, 2));
     }
 
