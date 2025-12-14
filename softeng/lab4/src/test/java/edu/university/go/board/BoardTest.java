@@ -40,10 +40,10 @@ class BoardTest {
     void capture_singleStone() {
         Board board = new Board(5);
 
-        // чорний камінь
+        // Black stone
         board.placeStone(Color.BLACK, 2, 2);
 
-        // оточуємо білим
+        // surround with white
         board.placeStone(Color.WHITE, 2, 1);
         board.placeStone(Color.WHITE, 1, 2);
         board.placeStone(Color.WHITE, 3, 2);
@@ -57,11 +57,11 @@ class BoardTest {
     void capture_chainOfTwoStones() {
         Board board = new Board(5);
 
-        // чорний ланцюг
+        // Black chain
         board.placeStone(Color.BLACK, 2, 2);
         board.placeStone(Color.BLACK, 2, 3);
 
-        // оточуємо білим
+        // surround with white
         board.placeStone(Color.WHITE, 1, 2);
         board.placeStone(Color.WHITE, 3, 2);
         board.placeStone(Color.WHITE, 2, 1);
@@ -107,16 +107,16 @@ class BoardTest {
     void suicideThatCaptures_isAllowed() {
         Board board = new Board(5);
 
-        // білий камінь
+        // White stone
         board.placeStone(Color.WHITE, 2, 2);
 
-        // оточення чорними
+        // surround with black
         board.placeStone(Color.BLACK, 2, 1);
         board.placeStone(Color.BLACK, 1, 2);
         board.placeStone(Color.BLACK, 3, 2);
 
-        // цей хід виглядає як suicide,
-        // але він захоплює білий камінь
+        // this move looks like suicide,
+        // but it takes the white stone
         boolean result = board.placeStone(Color.BLACK, 2, 3);
 
         assertTrue(result);
