@@ -40,7 +40,7 @@ class ClientHandler implements Runnable {
         }
     }
 
-    private void handleCommand(String line) {
+    public void handleCommand(String line) {
         // format: MOVE x y COLOR
         String[] parts = line.split(" ");
         if (parts.length == 4 && parts[0].equals("MOVE")) {
