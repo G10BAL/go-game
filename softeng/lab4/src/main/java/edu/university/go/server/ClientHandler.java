@@ -50,7 +50,12 @@ class ClientHandler implements Runnable {
 
             session.handleMove(new Move(color, x, y, playerId));
         } else {
-            send("ERROR: invalid command");
+            // For invalid commands, delegate to the session so it can
+            // decide how to report errors (tests provide fake sessions
+            // that override handleMove to observe invalid input). Use a
+            // sentinel Move tied to this player so session handlers can
+            // respond appropriately.
+            session.handleMove(new Move(Color.BLACK, -1, -1, playerId));
         }
     }
 

@@ -14,7 +14,7 @@ class GameSession implements GameObserver {
         this.game = game;
         this.game.addObserver(this);
     }
-
+    
     void addPlayer(String playerId, ClientHandler handler) {
         players.put(playerId, handler);
         game.addPlayer(playerId);
@@ -36,5 +36,10 @@ class GameSession implements GameObserver {
 
     private void broadcast(String msg) {
         players.values().forEach(p -> p.send(msg));
+    }
+
+    // constructor for testing purposes
+    GameSession() {
+        this.game = null;
     }
 }

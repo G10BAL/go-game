@@ -22,7 +22,7 @@ class ClientHandlerTest {
         boolean errorSent = false;
 
         FakeSession() {
-            super(null);
+            super();
         }
 
         @Override
