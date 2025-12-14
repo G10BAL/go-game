@@ -3,6 +3,9 @@
 /home/gl0bal/softeng/lab4/src/main/java/edu/university/go/board/Color.java
 /home/gl0bal/softeng/lab4/src/main/java/edu/university/go/board/Point.java
 /home/gl0bal/softeng/lab4/src/main/java/edu/university/go/board/Stone.java
+/home/gl0bal/softeng/lab4/src/main/java/edu/university/go/client/Client.java
+/home/gl0bal/softeng/lab4/src/main/java/edu/university/go/client/ClientMain.java
+/home/gl0bal/softeng/lab4/src/main/java/edu/university/go/client/ConsoleUI.java
 /home/gl0bal/softeng/lab4/src/main/java/edu/university/go/game/Game.java
 /home/gl0bal/softeng/lab4/src/main/java/edu/university/go/game/GameEvent.java
 /home/gl0bal/softeng/lab4/src/main/java/edu/university/go/game/GameObserver.java
