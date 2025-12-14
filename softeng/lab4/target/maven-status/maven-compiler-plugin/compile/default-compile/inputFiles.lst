@@ -3,3 +3,10 @@
 /home/gl0bal/softeng/lab4/src/main/java/edu/university/go/board/Color.java
 /home/gl0bal/softeng/lab4/src/main/java/edu/university/go/board/Point.java
 /home/gl0bal/softeng/lab4/src/main/java/edu/university/go/board/Stone.java
+/home/gl0bal/softeng/lab4/src/main/java/edu/university/go/game/Game.java
+/home/gl0bal/softeng/lab4/src/main/java/edu/university/go/game/GameEvent.java
+/home/gl0bal/softeng/lab4/src/main/java/edu/university/go/game/GameObserver.java
+/home/gl0bal/softeng/lab4/src/main/java/edu/university/go/game/GameState.java
+/home/gl0bal/softeng/lab4/src/main/java/edu/university/go/game/InProgress.java
+/home/gl0bal/softeng/lab4/src/main/java/edu/university/go/game/Move.java
+/home/gl0bal/softeng/lab4/src/main/java/edu/university/go/game/WaitingForPlayers.java
