@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: edu.university.go.game.GameStateTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in edu.university.go.game.GameStateTest
