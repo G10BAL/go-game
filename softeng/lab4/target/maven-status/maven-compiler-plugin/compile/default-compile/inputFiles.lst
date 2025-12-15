@@ -13,7 +13,14 @@
 /home/gl0bal/softeng/lab4/src/main/java/edu/university/go/game/InProgress.java
 /home/gl0bal/softeng/lab4/src/main/java/edu/university/go/game/Move.java
 /home/gl0bal/softeng/lab4/src/main/java/edu/university/go/game/WaitingForPlayers.java
+/home/gl0bal/softeng/lab4/src/main/java/edu/university/go/protocol/Command.java
+/home/gl0bal/softeng/lab4/src/main/java/edu/university/go/protocol/CommandType.java
+/home/gl0bal/softeng/lab4/src/main/java/edu/university/go/protocol/Move.java
+/home/gl0bal/softeng/lab4/src/main/java/edu/university/go/protocol/ResponseStatus.java
+/home/gl0bal/softeng/lab4/src/main/java/edu/university/go/protocol/ServerResponse.java
 /home/gl0bal/softeng/lab4/src/main/java/edu/university/go/server/ClientHandler.java
+/home/gl0bal/softeng/lab4/src/main/java/edu/university/go/server/CommandParser.java
 /home/gl0bal/softeng/lab4/src/main/java/edu/university/go/server/GameFactory.java
 /home/gl0bal/softeng/lab4/src/main/java/edu/university/go/server/GameSession.java
 /home/gl0bal/softeng/lab4/src/main/java/edu/university/go/server/Server.java
+/home/gl0bal/softeng/lab4/src/main/java/edu/university/go/server/ServerMain.java

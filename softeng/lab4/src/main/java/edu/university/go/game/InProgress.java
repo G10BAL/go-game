@@ -29,7 +29,11 @@ class InProgress implements GameState {
         }
 
         Board board = game.getBoard();
-        board.placeStone(move.color(), move.x(), move.y());
+        boolean placed = board.placeStone(move.color(), move.x(), move.y());
+        if (!placed) {
+            // placement failed (out of bounds, occupied, or suicide) -> reject move
+            throw new IllegalStateException("Invalid move");
+        }
 
         game.notifyObservers(GameEvent.MOVE_PLAYED);
         game.switchTurn();

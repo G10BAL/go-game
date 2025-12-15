@@ -1,5 +1,5 @@
 edu/university/go/board/Stone.class
 edu/university/go/board/Color.class
 edu/university/go/board/Board.class
-edu/university/go/board/Point.class
 edu/university/go/board/Chain.class
+edu/university/go/board/Point.class
