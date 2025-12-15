@@ -14,7 +14,9 @@ public class Server {
     private final GameSession session;
 
     private Server() {
-        Game game = GameFactory.createGame(9);
+        // Board size is hardcoded, I guess
+        // I will change it in 2nd iteration
+        Game game = GameFactory.createGame(19);
         session = new GameSession(game);
     }
 
